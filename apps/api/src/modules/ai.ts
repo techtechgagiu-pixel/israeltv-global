@@ -84,6 +84,7 @@ export default async function aiRoutes(fastify: FastifyInstance) {
 function faq(msg: string): string {
   const m = msg.toLowerCase();
   if (/buffer|lag|slow|freez|תקוע|נתקע/.test(m)) return 'Playback stalls are usually network related. Lower the quality from the player settings (gear icon), close other streams (MultiView), and check your connection. The player retries automatically and switches to an alternative authorized source when one exists.';
+  if (/not available|unavailable|licen|kan|keshet|reshet|channel 1[234]|רישיון|לא זמין/.test(m)) return 'Channels marked "License required" have no source we are authorized to play outside Israel yet. We only stream sources whose rights holder allows it; the transparency page (Sources & rights) lists each channel and its official website, where the broadcaster may offer its own viewing options.';
   if (/region|country|geo|abroad|חו"ל|אזור/.test(m)) return 'Some broadcasters only license their live stream inside Israel. When a channel shows "Region restricted", the rights holder does not allow playback in your country. We do not bypass these restrictions; the channel will appear as soon as a licensed source is available.';
   if (/password|login|סיסמה/.test(m)) return 'Use "Forgot password" on the sign-in page to receive a reset link. If you enabled two-factor authentication, have your authenticator app ready.';
   if (/cancel|subscription|מנוי|refund/.test(m)) return 'You can manage or cancel your subscription from Account → Billing. Cancellation takes effect at the end of the current period.';
