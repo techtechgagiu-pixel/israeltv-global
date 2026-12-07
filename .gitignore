@@ -12,3 +12,4 @@ test-results
 apps/web/next-env.d.ts
 
 infra/prometheus/metrics_token
+dump.rdb

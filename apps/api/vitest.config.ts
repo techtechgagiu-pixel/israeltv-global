@@ -11,6 +11,7 @@ export default defineConfig({
       SESSION_SECRET: 'test-secret-test-secret-test-secret-123',
       APP_ORIGIN: 'http://localhost:3000',
       LOG_LEVEL: 'silent',
+      EDGE_PROXY_SECRET: 'test-edge-secret-test-edge-secret-0123',
     },
   },
 });

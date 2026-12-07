@@ -1,9 +1,10 @@
 import 'server-only';
 import { cache } from 'react';
 import { cookies, headers } from 'next/headers';
+import { EDGE_HEADERS } from './edge';
 
 const API = process.env.API_INTERNAL_URL ?? 'http://localhost:4000';
-const FORWARD = ['cf-connecting-ip', 'cf-ipcountry', 'user-agent', 'accept-language'];
+const FORWARD = ['cf-connecting-ip', 'cf-ipcountry', 'user-agent', 'accept-language', ...EDGE_HEADERS];
 
 /**
  * Server-side GET against the internal API on behalf of the viewer (session cookie and edge headers are

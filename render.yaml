@@ -34,6 +34,8 @@ services:
       - { key: API_PUBLIC_URL, sync: false }
       - { key: SEED_ADMIN_EMAIL, sync: false }
       - { key: SEED_ADMIN_PASSWORD, sync: false }
+      # Same value as the edge Worker and the web service (see infra/cloudflare/edge-worker.js)
+      - { key: EDGE_PROXY_SECRET, sync: false }
   - type: web
     name: israeltv-web
     runtime: docker
@@ -43,3 +45,6 @@ services:
     envVars:
       # Build-time: the /api/v1 rewrite target (free services cannot receive private-network traffic)
       - { key: API_INTERNAL_URL, sync: false }
+      # Requests that did not come through the edge Worker are redirected to PUBLIC_ORIGIN
+      - { key: EDGE_PROXY_SECRET, sync: false }
+      - { key: PUBLIC_ORIGIN, sync: false }

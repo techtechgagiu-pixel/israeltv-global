@@ -192,6 +192,26 @@ describe('account', () => {
     expect(s[0].ip).not.toBe('203.0.113.9');
   });
 
+  it('trusts x-itv-client-* only from the edge proxy (valid x-itv-edge-key)', async () => {
+    const edge = { 'x-itv-edge-key': 'test-edge-secret-test-edge-secret-0123', 'x-itv-client-ip': '198.51.100.7', 'x-itv-client-country': 'IL' };
+    const good = new Client(app);
+    expect((await good.post('/v1/auth/register', { email: `edge${Date.now()}@example.com`, password: 'Sup3r-secret-pass', displayName: 'E' }, edge)).statusCode).toBe(201);
+    expect((await good.get('/v1/me/sessions')).json()[0].ip).toBe('198.51.100.7');
+
+    const forged = new Client(app);
+    const r = await forged.post('/v1/auth/register', { email: `forged${Date.now()}@example.com`, password: 'Sup3r-secret-pass', displayName: 'F' }, { ...edge, 'x-itv-edge-key': 'wrong-key' });
+    expect(r.statusCode).toBe(201);
+    expect((await forged.get('/v1/me/sessions')).json()[0].ip).not.toBe('198.51.100.7');
+
+    const [ch] = await db.select().from(schema.channels).limit(1);
+    for (const [hdrs, want] of [[edge, 'IL'], [{ ...edge, 'x-itv-edge-key': 'nope' }, 'RO']] as const) {
+      const key = `ctry${Date.now()}${want}`;
+      expect((await new Client(app).post('/v1/playback/events', { channelId: ch!.id, event: 'start', errorCode: key }, hdrs)).statusCode).toBe(202);
+      const [ev] = await db.select().from(schema.playbackEvents).where(eq(schema.playbackEvents.errorCode, key));
+      expect(ev!.country).toBe(want);
+    }
+  });
+
   it('GDPR export and deletion', async () => {
     const { c, id, password } = await registerUser(app);
     const ex = await c.get('/v1/me/export');

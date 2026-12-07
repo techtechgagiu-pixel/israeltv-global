@@ -17,6 +17,11 @@ const schema = z.object({
   COOKIE_SECURE: bool.optional(),
   /** Trust X-Forwarded-* / CF-IPCountry only behind a known proxy (Cloudflare). */
   TRUST_PROXY: bool.prefault('false'),
+  /**
+   * Shared secret of our own edge proxy (Cloudflare Worker, infra/cloudflare/edge-worker.js). Requests carrying it in
+   * x-itv-edge-key have their x-itv-client-ip / x-itv-client-country trusted. Unset = those headers are ignored.
+   */
+  EDGE_PROXY_SECRET: z.string().min(32, 'EDGE_PROXY_SECRET must be ≥32 chars').optional(),
   /** Run migrations + idempotent seed when the API starts (hosts without a pre-deploy step). */
   RUN_MIGRATIONS_ON_START: bool.prefault('false'),
   /** Run the BullMQ jobs inside the API process instead of a separate worker. */

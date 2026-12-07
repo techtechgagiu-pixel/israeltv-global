@@ -69,6 +69,34 @@ Grafana is on `127.0.0.1:3001` (tunnel it over SSH); the "IsraelTV API" dashboar
 Build new images, then `docker compose up -d`. Migrations are forward‑only; take a database backup before every
 deploy (`pg_dump -Fc`). To roll back, redeploy the previous image tags; only roll back the schema from a backup.
 
+## Low-cost setup: Render free + Cloudflare Worker
+
+`render.yaml` describes PostgreSQL, Key Value, `israeltv-api` and `israeltv-web` on Render's free plans
+(single-instance mode: `RUN_MIGRATIONS_ON_START=true`, `RUN_JOBS_IN_API=true`). The public hostname is served by the
+Cloudflare Worker in `infra/cloudflare/edge-worker.js`:
+
+```
+viewer ─▶ Worker (tv.example.org) ─▶ israeltv-web.onrender.com ─/api/v1─▶ israeltv-api.onrender.com
+```
+
+Behind a Worker every request reaches Render from a Cloudflare egress address, so the Worker passes the viewer's
+`CF-Connecting-IP` and country as `x-itv-client-ip` / `x-itv-client-country`, authenticated with `x-itv-edge-key`
+(`EDGE_PROXY_SECRET`). The web forwards them to the API; the API trusts them only with the right key, otherwise it
+falls back to `CF-Connecting-IP` (`TRUST_PROXY`) or the socket. Without this, rate limits and login lockouts would
+be shared by every viewer. The web redirects requests without the key (the bare `onrender.com` hostname) to
+`PUBLIC_ORIGIN`.
+
+| Service | Variables |
+| --- | --- |
+| API | `APP_ORIGIN` and `API_PUBLIC_URL` = public origin, `WEBAUTHN_RP_ID` = public hostname, `EDGE_PROXY_SECRET`, `SEED_ADMIN_*` |
+| Web | `API_INTERNAL_URL` = API onrender URL (build arg and runtime), `EDGE_PROXY_SECRET`, `PUBLIC_ORIGIN` |
+| Worker | `ORIGIN` = web onrender URL, secret `EDGE_PROXY_SECRET` |
+
+Free-plan limits: services sleep after ~15 min idle (first request then takes ~1 min), free PostgreSQL expires after
+30 days, Workers Free allows 100,000 requests/day. Verified locally (2026-12-07): the Worker run through a Node
+adapter in front of production builds of web and API, separate rate-limit buckets per simulated viewer IP, redirect
+of direct hits, and the Playwright suite 32/32 through the Worker.
+
 ## Stripe webhooks
 
 Endpoint: `https://<domain>/api/v1/billing/webhook`. Events: `checkout.session.completed`,
