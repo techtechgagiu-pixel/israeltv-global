@@ -95,7 +95,8 @@ be shared by every viewer. The web redirects requests without the key (the bare 
 Free-plan limits: services sleep after ~15 min idle (first request then takes ~1 min), free PostgreSQL expires after
 30 days, Workers Free allows 100,000 requests/day. Verified locally (2026-12-07): the Worker run through a Node
 adapter in front of production builds of web and API, separate rate-limit buckets per simulated viewer IP, redirect
-of direct hits, and the Playwright suite 32/32 through the Worker.
+of direct hits, and the Playwright suite 32/32 through the Worker. Deployed the same way at https://tv.noventra.ro
+(Render Blueprint `israeltv-global`, Worker `israeltv-edge` on a Workers Custom Domain); see PROGRESS.md.
 
 ## Stripe webhooks
 

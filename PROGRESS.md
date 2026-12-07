@@ -21,13 +21,16 @@ Last updated: **2026‑12‑07**.
 |---|---|
 | `pnpm lint` | Pass |
 | `pnpm typecheck` | Pass (shared, api, web) |
-| Unit/integration tests | 79 pass (shared 18, web 23, api 38) |
+| Unit/integration tests | 84 pass (shared 18, web 27, api 39) |
 | Playwright E2E | 32 pass against dev server and against the Docker containers |
 | Real playback | Demo HLS live, HLS VOD, DASH VOD play in Chromium with decoded video; also on emulated 3G and after a network drop |
 | Health monitor | All 6 demo sources online from the host (latency ~60–185 ms) |
 | Docker | api/worker and web images build; compose stack runs (PostgreSQL/Redis from host because of Docker Hub rate limits) |
 | `pnpm audit` | 0 known vulnerabilities |
 | Lighthouse, k6 | Measured, see PERFORMANCE_REPORT.md |
+| Live deployment (2026-12-07) | https://tv.noventra.ro — Cloudflare Worker → Render free (Frankfurt): web, API, PostgreSQL 16, Key Value. Migrations + seed ran on start, 30 channels served, admin login through the Worker works, sessions record the viewer's real IP, forged Origin → 403, direct `onrender.com` web hits → 308 to the public host, `/api/metrics|docs|readyz|healthz` → 404 through the web |
+| Health monitor on Render | 6/6 monitored demo sources `online` (28–304 ms) — direct egress works there |
+| Playwright against live | 27/29 of core, network, a11y, responsive pass in the browser; the 2 tests that use Playwright's API client could not resolve the host from the build sandbox and were checked with curl instead (headers present, internal endpoints 404). `auth.spec` not run against live to keep test accounts out of production |
 
 ## Not verified / not done
 
@@ -42,7 +45,8 @@ Last updated: **2026‑12‑07**.
 - Chromecast and AirPlay (need real devices; the Cast SDK host is blocked here).
 - Smart TV browsers and Android TV.
 - Safari/Firefox/Edge: E2E runs on Chromium only so far.
-- Deployment to a real server, Cloudflare, TLS.
+- Live site is on free plans: services sleep after ~15 min idle (first request ~1 min), the free database expires on
+  2027-01-06, Workers Free allows 100,000 requests/day. Not suitable for real users without paid plans.
 
 ## Next actions
 
