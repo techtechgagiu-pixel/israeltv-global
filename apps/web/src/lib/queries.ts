@@ -9,9 +9,9 @@ export const useSession = () => useQuery({
   queryFn: async () => { const s = await api<Session>('/v1/auth/session'); setCsrf(s.csrfToken); return s; },
   staleTime: 60_000,
 });
-export const useChannels = () => useQuery({ queryKey: ['channels'], queryFn: () => api<ChannelCard[]>('/v1/channels'), staleTime: 30_000, refetchInterval: 60_000 });
+export const useChannels = (initialData?: ChannelCard[] | null) => useQuery({ queryKey: ['channels'], queryFn: () => api<ChannelCard[]>('/v1/channels'), staleTime: 30_000, refetchInterval: 60_000, ...(initialData ? { initialData } : {}) });
 export const useHome = () => useQuery({ queryKey: ['home'], queryFn: () => api<HomeData>('/v1/home'), staleTime: 30_000, refetchInterval: 60_000 });
-export const useChannel = (slug: string | null) => useQuery({ queryKey: ['channel', slug], queryFn: () => api<ChannelDetail>(`/v1/channels/${slug}`), enabled: !!slug, staleTime: 30_000 });
+export const useChannel = (slug: string | null, initial?: ChannelDetail | null) => useQuery({ queryKey: ['channel', slug], queryFn: () => api<ChannelDetail>(`/v1/channels/${slug}`), enabled: !!slug, staleTime: 30_000, ...(initial && initial.slug === slug ? { initialData: initial } : {}) });
 export const useEpg = (from: Date, to: Date, channel?: string) => useQuery({
   queryKey: ['epg', from.toISOString(), to.toISOString(), channel],
   queryFn: () => api<Programme[]>(`/v1/epg?from=${from.toISOString()}&to=${to.toISOString()}${channel ? `&channel=${channel}` : ''}`),

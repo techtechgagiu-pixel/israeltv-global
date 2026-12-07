@@ -28,7 +28,7 @@ export default function RegisterPage() {
         {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
         <Button type="submit" className="w-full" disabled={busy}>{t('auth.signup')}</Button>
       </form>
-      <p className="mt-6 text-sm">{t('auth.haveAccount')} <Link href="/auth/login" className="text-primary-text hover:underline">{t('auth.signin')}</Link></p>
+      <p className="mt-6 text-sm">{t('auth.haveAccount')} <Link href="/auth/login" className="text-primary-text underline underline-offset-4">{t('auth.signin')}</Link></p>
     </AuthShell>
   );
 }

@@ -50,8 +50,8 @@ export default function LoginPage() {
         {prov?.apple && <Button variant="outline" className="w-full" asChild><a href="/api/v1/auth/oauth/apple/start">{t('auth.apple')}</a></Button>}
       </div>
       <div className="mt-6 flex justify-between text-sm">
-        <Link href="/auth/reset" className="text-primary-text hover:underline">{t('auth.forgot')}</Link>
-        <span>{t('auth.noAccount')} <Link href="/auth/register" className="text-primary-text hover:underline">{t('auth.signup')}</Link></span>
+        <Link href="/auth/reset" className="text-primary-text underline underline-offset-4">{t('auth.forgot')}</Link>
+        <span>{t('auth.noAccount')} <Link href="/auth/register" className="text-primary-text underline underline-offset-4">{t('auth.signup')}</Link></span>
       </div>
     </AuthShell>
   );

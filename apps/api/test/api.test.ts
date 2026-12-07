@@ -184,6 +184,14 @@ describe('account', () => {
     expect(s[0].deviceName).toBeTruthy();
   });
 
+  it('ignores a client-supplied X-Forwarded-For when recording the session IP', async () => {
+    const c = new Client(app);
+    const r = await c.post('/v1/auth/register', { email: `xff${Date.now()}@example.com`, password: 'Sup3r-secret-pass', displayName: 'X' }, { 'x-forwarded-for': '203.0.113.9' });
+    expect(r.statusCode).toBe(201);
+    const s = (await c.get('/v1/me/sessions')).json();
+    expect(s[0].ip).not.toBe('203.0.113.9');
+  });
+
   it('GDPR export and deletion', async () => {
     const { c, id, password } = await registerUser(app);
     const ex = await c.get('/v1/me/export');

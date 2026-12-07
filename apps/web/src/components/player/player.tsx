@@ -35,7 +35,7 @@ function EmbedPlayer({ source, title, muted, className, compact }: PlayerProps &
       {!compact && (
         <div className="flex flex-wrap items-center justify-between gap-2 bg-card/80 px-3 py-2 text-xs text-muted-foreground">
           <span>{t('player.embedNote')}</span>
-          <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-text hover:underline">{t('player.openYoutube')} <ExternalLink className="h-3 w-3" /></a>
+          <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-text underline underline-offset-4">{t('player.openYoutube')} <ExternalLink className="h-3 w-3" /></a>
         </div>
       )}
     </div>
@@ -116,8 +116,11 @@ function VideoPlayer({ channelId, title, subtitle, sources, onPrev, onNext, mute
   const toggleFs = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void (wrapRef.current?.requestFullscreen?.() ?? (videoRef.current as HTMLVideoElement & { webkitEnterFullscreen?: () => void })?.webkitEnterFullscreen?.()); };
   const pip = async () => { const v = videoRef.current; if (!v) return; if (document.pictureInPictureElement) await document.exitPictureInPicture(); else await v.requestPictureInPicture().catch(() => undefined); };
   const v = videoRef.current as (HTMLVideoElement & { webkitShowPlaybackTargetPicker?: () => void }) | null;
-  const canAirplay = typeof window !== 'undefined' && 'WebKitPlaybackTargetAvailabilityEvent' in window;
-  const canPip = typeof document !== 'undefined' && 'pictureInPictureEnabled' in document && document.pictureInPictureEnabled;
+  // Browser capabilities are read after mount so server and client render the same markup.
+  const [caps, setCaps] = useState({ airplay: false, pip: false });
+  useEffect(() => setCaps({ airplay: 'WebKitPlaybackTargetAvailabilityEvent' in window, pip: 'pictureInPictureEnabled' in document && document.pictureInPictureEnabled }), []);
+  const canAirplay = caps.airplay;
+  const canPip = caps.pip;
 
   const onKey = (e: React.KeyboardEvent) => {
     if ((e.target as HTMLElement).closest('[role=menu]')) return;

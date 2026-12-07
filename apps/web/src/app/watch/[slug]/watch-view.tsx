@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ChannelCard, ChannelDetail } from '@/lib/types';
 import { Heart, ExternalLink } from 'lucide-react';
 import { Player } from '@/components/player/player';
 import { Unavailable } from '@/components/unavailable';
@@ -13,12 +14,12 @@ import { useChannel, useChannels, useFavorites } from '@/lib/queries';
 import { usePrefs } from '@/stores/prefs';
 import { cn } from '@/lib/utils';
 
-export function WatchView({ initialSlug }: { initialSlug: string }) {
+export function WatchView({ initialSlug, initialChannel, initialChannels }: { initialSlug: string; initialChannel?: ChannelDetail | null; initialChannels?: ChannelCard[] | null }) {
   const { t, locale } = useI18n();
   const [slug, setSlug] = useState(initialSlug);
   const [filter, setFilter] = useState('');
-  const { data: list = [] } = useChannels();
-  const { data: ch, isLoading, error } = useChannel(slug);
+  const { data: list = [] } = useChannels(initialChannels);
+  const { data: ch, isLoading, error } = useChannel(slug, initialChannel);
   const fav = useFavorites();
   const pushRecent = usePrefs((s) => s.pushRecent);
   const listRef = useRef<HTMLUListElement>(null);
@@ -40,8 +41,8 @@ export function WatchView({ initialSlug }: { initialSlug: string }) {
   const name = ch ? localName(ch.names, ch.name, locale) : '';
 
   return (
-    <div className="container grid gap-6 py-4 lg:grid-cols-[1fr_340px]">
-      <div className="min-w-0 space-y-4">
+    <div className="container grid gap-6 py-4 lg:grid-cols-[1fr_340px] lg:grid-rows-[auto_1fr]">
+      <div className="min-w-0 space-y-4 lg:col-start-1 lg:row-start-1">
         <div className="overflow-hidden rounded-xl border border-white/5 shadow-2xl shadow-black/50">
           {isLoading && <Skeleton className="aspect-video w-full rounded-none" />}
           {error && <div className="grid aspect-video place-items-center">{t('common.error')}</div>}
@@ -49,8 +50,9 @@ export function WatchView({ initialSlug }: { initialSlug: string }) {
             ? <Player key={ch.id} channelId={ch.id} title={name} subtitle={ch.epg.now?.title} sources={ch.availability.sources} onPrev={() => step(-1)} onNext={() => step(1)} />
             : <Unavailable status={ch.availability.status} officialWebsite={ch.officialWebsite} name={name} />)}
         </div>
+        {isLoading && <Skeleton className="h-24 w-full" />}
         {ch && (
-          <div className="flex flex-wrap items-start gap-4">
+          <div className="flex min-h-24 flex-wrap items-start gap-4">
             <ChannelLogo name={name} slug={ch.slug} logoUrl={ch.logoUrl} className="h-14 w-24" />
             <div className="min-w-0 flex-1 space-y-1">
               <h1 className="text-2xl font-bold">{name}</h1>
@@ -67,10 +69,9 @@ export function WatchView({ initialSlug }: { initialSlug: string }) {
             </div>
           </div>
         )}
-        <section className="space-y-2"><h2 className="font-semibold">{t('guide.title')}</h2><ChannelSchedule slug={slug} /></section>
       </div>
 
-      <aside aria-label={t('ch.channels')} className="lg:sticky lg:top-20 lg:h-[calc(100vh-6rem)]">
+      <aside aria-label={t('ch.channels')} className="lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[calc(100vh-6rem)]">
         <div className="flex h-full flex-col rounded-xl border border-white/5 bg-card">
           <div className="border-b border-white/5 p-3"><Input placeholder={t('nav.search')} value={filter} onChange={(e) => setFilter(e.target.value)} aria-label={t('nav.search')} /></div>
           <ul ref={listRef} className="flex-1 overflow-y-auto p-2 max-lg:max-h-96" data-testid="channel-list">
@@ -94,6 +95,7 @@ export function WatchView({ initialSlug }: { initialSlug: string }) {
           </ul>
         </div>
       </aside>
+      <section className="min-w-0 space-y-2 lg:col-start-1 lg:row-start-2"><h2 className="font-semibold">{t('guide.title')}</h2><ChannelSchedule slug={slug} /></section>
     </div>
   );
 }

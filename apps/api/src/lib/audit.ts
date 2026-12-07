@@ -1,3 +1,4 @@
+import { clientIp } from './geo';
 import type { FastifyRequest } from 'fastify';
 import { db, schema } from '../db/client';
 
@@ -8,6 +9,6 @@ export async function audit(req: FastifyRequest | null, action: string, target?:
     targetType: target?.type ?? null,
     targetId: target?.id ?? null,
     meta,
-    ip: req?.ip ?? null,
+    ip: req ? clientIp(req) : null,
   });
 }

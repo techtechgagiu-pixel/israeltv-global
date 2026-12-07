@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Providers locale={locale}>
           <OfflineBanner />
           <Header />
-          <main id="main" className="min-h-[70vh]">{children}</main>
+          <main id="main" className="min-h-screen">{children}</main>
           <Footer />
         </Providers>
       </body>

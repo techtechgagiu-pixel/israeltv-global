@@ -1,3 +1,4 @@
+import { clientIp } from './lib/geo';
 import Fastify, { type FastifyError } from 'fastify';
 import cookie from '@fastify/cookie';
 import helmet from '@fastify/helmet';
@@ -24,7 +25,8 @@ import eventRoutes from './modules/events';
 export async function buildApp() {
   const app = Fastify({
     logger: config.NODE_ENV === 'test' ? false : loggerOptions,
-    trustProxy: config.TRUST_PROXY,
+    // IP comes from clientIp() (CF-Connecting-IP), never from the spoofable X-Forwarded-For chain.
+    trustProxy: false,
     bodyLimit: 1_000_000,
     genReqId: () => crypto.randomUUID(),
   });
@@ -41,7 +43,7 @@ export async function buildApp() {
     max: 300, timeWindow: '1 minute',
     redis: config.NODE_ENV === 'test' ? undefined : redis(),
     // tests simulate distinct clients via x-test-ip (honoured ONLY when NODE_ENV=test)
-    keyGenerator: (req) => (config.NODE_ENV === 'test' && typeof req.headers['x-test-ip'] === 'string' ? req.headers['x-test-ip'] : req.ip),
+    keyGenerator: (req) => (config.NODE_ENV === 'test' && typeof req.headers['x-test-ip'] === 'string' ? req.headers['x-test-ip'] : clientIp(req)),
     errorResponseBuilder: (_req, ctx) => ({ statusCode: 429, error: 'rate_limited', message: `Too many requests, retry in ${Math.ceil(ctx.ttl / 1000)}s` }),
   });
   await app.register(swagger, {

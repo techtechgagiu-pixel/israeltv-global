@@ -26,6 +26,8 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   output: 'standalone',
+  // Metadata is static: always emit it in <head> (Next 15 otherwise streams it into <body> for non-bot clients).
+  htmlLimitedBots: /.*/,
   transpilePackages: ['@israeltv/shared'],
   experimental: { optimizePackageImports: ['lucide-react', 'framer-motion'] },
   async rewrites() {

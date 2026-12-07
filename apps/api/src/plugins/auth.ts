@@ -1,3 +1,4 @@
+import { clientIp } from '../lib/geo';
 import fp from 'fastify-plugin';
 import { and, eq, gt, isNull } from 'drizzle-orm';
 import type { FastifyReply, FastifyRequest } from 'fastify';
@@ -24,7 +25,7 @@ export async function createSession(req: FastifyRequest, reply: FastifyReply, us
   const expiresAt = new Date(Date.now() + config.SESSION_TTL_DAYS * 86400_000);
   const ua = (req.headers['user-agent'] ?? '').slice(0, 300);
   await db.insert(schema.sessions).values({
-    id: sha256(token), userId, csrfToken: csrf, userAgent: ua, ip: req.ip, deviceName: describeDevice(ua), expiresAt,
+    id: sha256(token), userId, csrfToken: csrf, userAgent: ua, ip: clientIp(req), deviceName: describeDevice(ua), expiresAt,
   });
   reply.setCookie(SESSION_COOKIE, token, {
     httpOnly: true, secure: config.cookieSecure, sameSite: 'lax', path: '/', expires: expiresAt,
