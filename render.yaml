@@ -32,6 +32,7 @@ services:
       - { key: REDIS_URL, fromService: { type: keyvalue, name: israeltv-redis, property: connectionString } }
       - { key: APP_ORIGIN, sync: false }
       - { key: API_PUBLIC_URL, sync: false }
+      - { key: WEBAUTHN_RP_ID, sync: false }
       - { key: SEED_ADMIN_EMAIL, sync: false }
       - { key: SEED_ADMIN_PASSWORD, sync: false }
       # Same value as the edge Worker and the web service (see infra/cloudflare/edge-worker.js)
