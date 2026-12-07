@@ -17,6 +17,10 @@ const schema = z.object({
   COOKIE_SECURE: bool.optional(),
   /** Trust X-Forwarded-* / CF-IPCountry only behind a known proxy (Cloudflare). */
   TRUST_PROXY: bool.prefault('false'),
+  /** Run migrations + idempotent seed when the API starts (hosts without a pre-deploy step). */
+  RUN_MIGRATIONS_ON_START: bool.prefault('false'),
+  /** Run the BullMQ jobs inside the API process instead of a separate worker. */
+  RUN_JOBS_IN_API: bool.prefault('false'),
   /** Country assumed in dev when no CF-IPCountry header is present. */
   DEFAULT_COUNTRY: z.string().length(2).default('RO'),
   // Health monitor
