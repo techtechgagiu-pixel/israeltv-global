@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <nav aria-label="Admin" className="space-y-1 md:sticky md:top-20 md:self-start">
         <p className="mb-2 px-3 text-xs uppercase text-muted-foreground">Admin · {data!.user!.role}</p>
         {NAV.filter(([, , p]) => allowed(p)).map(([href, label]) => (
-          <Link key={href} href={href} className={cn('block rounded-md px-3 py-2 text-sm hover:bg-muted', path === href && 'bg-primary/15 text-primary')}>{label}</Link>
+          <Link key={href} href={href} className={cn('block rounded-md px-3 py-2 text-sm hover:bg-muted', path === href && 'bg-primary/15 text-primary-text')}>{label}</Link>
         ))}
       </nav>
       <main className="min-w-0">{children}</main>

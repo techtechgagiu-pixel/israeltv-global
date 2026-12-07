@@ -16,7 +16,7 @@ export default function SourcesPage() {
         <thead><tr className="border-b text-start"><th className="py-2 text-start">Channel</th><th className="text-start">Status</th><th className="text-start">{t('ch.officialSite')}</th></tr></thead>
         <tbody>{data.map((c) => (
           <tr key={c.id} className="border-b border-white/5"><td className="py-2">{localName(c.names, c.name, locale)}</td><td><Badge tone={c.availability.status === 'playable' ? 'ok' : 'muted'}>{t(statusKey(c.availability.status))}</Badge></td>
-            <td>{c.officialWebsite ? <a className="text-primary underline" href={c.officialWebsite} target="_blank" rel="noopener noreferrer">{new URL(c.officialWebsite).hostname}</a> : '—'}</td></tr>
+            <td>{c.officialWebsite ? <a className="text-primary-text underline" href={c.officialWebsite} target="_blank" rel="noopener noreferrer">{new URL(c.officialWebsite).hostname}</a> : '—'}</td></tr>
         ))}</tbody>
       </table>
     </div>

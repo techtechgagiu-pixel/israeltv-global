@@ -47,7 +47,7 @@ export default function MultiViewPage() {
           ))}
         </div>
       </div>
-      {count > limit && <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">{t('mv.limited', { n: limit })} {planMax < 2 && <><Link href="/plans" className="text-primary underline">{t('mv.premium')}</Link></>}</p>}
+      {count > limit && <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">{t('mv.limited', { n: limit })} {planMax < 2 && <><Link href="/plans" className="text-primary-text underline">{t('mv.premium')}</Link></>}</p>}
       <div className={cn('relative grid gap-2', layout === 2 && 'md:grid-cols-2', layout === 4 && 'grid-cols-1 md:grid-cols-2')}>
         {active.map((slug, i) => {
           const d = details[i]?.data;

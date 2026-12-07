@@ -48,7 +48,7 @@ export default function PlansPage() {
               <p className="my-4 text-3xl font-bold">{price ? new Intl.NumberFormat(locale, { style: 'currency', currency }).format(price.amountMinor / 100) : new Intl.NumberFormat(locale, { style: 'currency', currency }).format(0)}<span className="text-sm font-normal text-muted-foreground">/{t(interval === 'month' ? 'plans.month' : 'plans.year')}</span></p>
               {p.trialDays > 0 && <Badge className="mb-3 self-start">{t('plans.trial', { n: p.trialDays })}</Badge>}
               <ul className="mb-6 flex-1 space-y-2 text-sm">
-                {p.features.map((f) => <li key={f} className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-primary" />{t(`feat.${f}` as never)}</li>)}
+                {p.features.map((f) => <li key={f} className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-primary-text" />{t(`feat.${f}` as never)}</li>)}
                 <li className="text-muted-foreground">👤 {p.maxProfiles} · 📱 {p.maxDevices} · ▦ {p.maxMultiview}</li>
               </ul>
               {current ? <Badge tone="ok" className="self-start">{t('plans.current')}</Badge>

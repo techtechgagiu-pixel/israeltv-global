@@ -13,7 +13,7 @@ export const buttonVariants = cva(
         outline: 'border border-input bg-transparent hover:bg-secondary',
         ghost: 'hover:bg-secondary/70',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-        link: 'text-primary underline-offset-4 hover:underline',
+        link: 'text-primary-text underline-offset-4 hover:underline',
       },
       size: { default: 'h-10 px-4 py-2', sm: 'h-8 rounded-md px-3 text-xs', lg: 'h-12 rounded-lg px-6 text-base', icon: 'h-10 w-10' },
     },

@@ -21,7 +21,7 @@ function Reset() {
   };
   return (
     <AuthShell title={t('auth.resetTitle')}>
-      {msg ? <p role="status">{msg} {token && <Link href="/auth/login" className="text-primary underline">{t('auth.signin')}</Link>}</p> : (
+      {msg ? <p role="status">{msg} {token && <Link href="/auth/login" className="text-primary-text underline">{t('auth.signin')}</Link>}</p> : (
         <form onSubmit={submit} className="space-y-4">
           {token ? <Field label={t('auth.newPassword')} id="p" hint={t('auth.passwordHint')}><Input id="p" type="password" minLength={10} required autoComplete="new-password" value={v} onChange={(e) => setV(e.target.value)} /></Field>
             : <Field label={t('auth.email')} id="e"><Input id="e" type="email" required value={v} onChange={(e) => setV(e.target.value)} /></Field>}

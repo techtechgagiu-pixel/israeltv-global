@@ -12,7 +12,7 @@ export function Logo({ className = 'h-8', withText = true }: { className?: strin
         <rect x="9" y="31.4" width="30" height="1.6" rx=".8" fill="#fff" opacity=".55" />
         <rect x="16" y="40" width="16" height="2.6" rx="1.3" fill="#5aa9ff" />
       </svg>
-      {withText && <span className="text-lg font-bold tracking-tight"><span className="text-white">IsraelTV</span> <span className="text-primary">Global</span></span>}
+      {withText && <span className="text-lg font-bold tracking-tight"><span className="text-white">IsraelTV</span> <span className="text-primary-text">Global</span></span>}
     </span>
   );
 }

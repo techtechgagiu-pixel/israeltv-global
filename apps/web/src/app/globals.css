@@ -10,7 +10,8 @@
     --card-foreground: 210 40% 98%;
     --popover: 222 40% 9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 214 100% 60%;
+    --primary: 214 100% 47%;
+    --primary-text: 214 100% 66%;
     --primary-foreground: 0 0% 100%;
     --secondary: 220 30% 15%;
     --secondary-foreground: 210 40% 96%;
@@ -23,7 +24,7 @@
     --border: 220 25% 18%;
     --input: 220 25% 20%;
     --ring: 214 100% 62%;
-    --live: 0 85% 58%;
+    --live: 0 80% 46%;
     --radius: 0.75rem;
     --font-sans: 'Segoe UI', Roboto, 'Noto Sans Hebrew', 'Noto Sans Arabic', 'Helvetica Neue', Arial, sans-serif;
   }

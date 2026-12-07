@@ -49,7 +49,7 @@ export function ChannelSchedule({ slug }: { slug: string }) {
             </div>
             {future && rem.enabled && (
               <button type="button" onClick={() => rem.toggle(p.id)} aria-pressed={rem.has(p.id)} aria-label={rem.has(p.id) ? t('guide.reminderSet') : t('guide.remind')} className="rounded p-2 hover:bg-white/10">
-                {rem.has(p.id) ? <BellRing className="h-4 w-4 text-primary" /> : <Bell className="h-4 w-4" />}
+                {rem.has(p.id) ? <BellRing className="h-4 w-4 text-primary-text" /> : <Bell className="h-4 w-4" />}
               </button>
             )}
           </li>

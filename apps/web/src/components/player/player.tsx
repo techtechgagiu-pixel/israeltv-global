@@ -35,7 +35,7 @@ function EmbedPlayer({ source, title, muted, className, compact }: PlayerProps &
       {!compact && (
         <div className="flex flex-wrap items-center justify-between gap-2 bg-card/80 px-3 py-2 text-xs text-muted-foreground">
           <span>{t('player.embedNote')}</span>
-          <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">{t('player.openYoutube')} <ExternalLink className="h-3 w-3" /></a>
+          <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-text hover:underline">{t('player.openYoutube')} <ExternalLink className="h-3 w-3" /></a>
         </div>
       )}
     </div>
@@ -141,7 +141,7 @@ function VideoPlayer({ channelId, title, subtitle, sources, onPrev, onNext, mute
 
       {overlay && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center bg-black/30" role="status" aria-live="polite">
-          <div className="flex items-center gap-3 rounded-full bg-black/70 px-4 py-2 text-sm"><Loader2 className="h-5 w-5 animate-spin text-primary" />{overlay}</div>
+          <div className="flex items-center gap-3 rounded-full bg-black/70 px-4 py-2 text-sm"><Loader2 className="h-5 w-5 animate-spin text-primary-text" />{overlay}</div>
         </div>
       )}
       {status === 'offline' && (
@@ -206,7 +206,7 @@ function SettingsMenu({ st, engine, onClose }: { st: EngineState; engine: Player
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { ref.current?.querySelector<HTMLButtonElement>('button')?.focus(); }, []);
   const item = (active: boolean, label: string, fn: () => void, key: string) => (
-    <button key={key} role="menuitemradio" aria-checked={active} onClick={() => { fn(); }} className={cn('block w-full rounded px-2 py-1 text-start text-sm hover:bg-white/10', active && 'text-primary')}>{active ? '● ' : ''}{label}</button>
+    <button key={key} role="menuitemradio" aria-checked={active} onClick={() => { fn(); }} className={cn('block w-full rounded px-2 py-1 text-start text-sm hover:bg-white/10', active && 'text-primary-text')}>{active ? '● ' : ''}{label}</button>
   );
   return (
     <div ref={ref} role="menu" className="absolute bottom-11 end-0 z-10 max-h-72 w-56 overflow-y-auto rounded-lg border bg-popover p-2 shadow-xl" onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>

@@ -39,7 +39,7 @@ export function HomeView() {
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
             <ChannelLogo name={hero.names.en ?? hero.name} slug={hero.slug} logoUrl={hero.logoUrl} className="h-24 w-40 shrink-0 sm:h-32 sm:w-56" />
             <div className="space-y-3">
-              <p className="text-sm uppercase tracking-widest text-primary">{t('home.featured')}</p>
+              <p className="text-sm uppercase tracking-widest text-primary-text">{t('home.featured')}</p>
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{localName(hero.names, hero.name, locale)}</h1>
               <p className="max-w-2xl text-muted-foreground">{hero.epg.now ? `${t('ch.now')}: ${hero.epg.now.title}` : hero.description[locale] ?? hero.description.en ?? t('app.tagline')}</p>
               <Button asChild size="lg"><Link href={`/watch/${hero.slug}`}><Play className="h-5 w-5" />{t('ch.watch')}</Link></Button>

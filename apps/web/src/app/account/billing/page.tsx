@@ -15,7 +15,7 @@ export default function BillingPage() {
   const { data } = useQuery({ queryKey: ['billing'], queryFn: () => api<Billing>('/v1/billing/subscription'), enabled: !!s?.user });
   const [err, setErr] = useState<string | null>(null);
   const go = async (path: string) => { setErr(null); try { const r = await api<{ url?: string }>(path, { method: 'POST', json: {} }); if (r.url) window.location.href = r.url; else await qc.invalidateQueries(); } catch (e) { setErr((e as Error).message); } };
-  if (!s?.user) return <div className="container py-10"><Link href="/auth/login" className="text-primary underline">{t('nav.signin')}</Link></div>;
+  if (!s?.user) return <div className="container py-10"><Link href="/auth/login" className="text-primary-text underline">{t('nav.signin')}</Link></div>;
   const sub = data?.subscription;
   return (
     <div className="container max-w-3xl space-y-6 py-10">
@@ -32,7 +32,7 @@ export default function BillingPage() {
       </Card>
       <Card className="p-6">
         <h2 className="mb-3 font-semibold">{t('plans.invoices')}</h2>
-        {data?.invoices.length ? <ul className="divide-y text-sm">{data.invoices.map((i) => <li key={i.id} className="flex justify-between py-2"><span>{new Date(i.createdAt).toLocaleDateString(locale)} · {i.status}</span><span>{new Intl.NumberFormat(locale, { style: 'currency', currency: i.currency.toUpperCase() }).format(i.amountMinor / 100)} {i.hostedUrl && <a className="ms-2 text-primary underline" href={i.hostedUrl} target="_blank" rel="noopener noreferrer">PDF</a>}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">—</p>}
+        {data?.invoices.length ? <ul className="divide-y text-sm">{data.invoices.map((i) => <li key={i.id} className="flex justify-between py-2"><span>{new Date(i.createdAt).toLocaleDateString(locale)} · {i.status}</span><span>{new Intl.NumberFormat(locale, { style: 'currency', currency: i.currency.toUpperCase() }).format(i.amountMinor / 100)} {i.hostedUrl && <a className="ms-2 text-primary-text underline" href={i.hostedUrl} target="_blank" rel="noopener noreferrer">PDF</a>}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">—</p>}
       </Card>
     </div>
   );

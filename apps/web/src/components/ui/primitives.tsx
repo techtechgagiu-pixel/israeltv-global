@@ -17,7 +17,7 @@ export const Label = ({ className, ...p }: LabelHTMLAttributes<HTMLLabelElement>
 export const Card = ({ className, ...p }: HTMLAttributes<HTMLDivElement>) => <div className={cn('rounded-xl border bg-card text-card-foreground shadow-sm', className)} {...p} />;
 export const Badge = ({ className, tone = 'default', ...p }: HTMLAttributes<HTMLSpanElement> & { tone?: 'default' | 'live' | 'muted' | 'ok' | 'warn' | 'bad' }) => (
   <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide', {
-    default: 'bg-primary/15 text-primary', live: 'bg-live text-white', muted: 'bg-muted text-muted-foreground', ok: 'bg-emerald-500/15 text-emerald-400', warn: 'bg-amber-500/15 text-amber-400', bad: 'bg-red-500/15 text-red-400',
+    default: 'bg-primary/15 text-primary-text', live: 'bg-live text-white', muted: 'bg-muted text-muted-foreground', ok: 'bg-emerald-500/15 text-emerald-400', warn: 'bg-amber-500/15 text-amber-400', bad: 'bg-red-500/15 text-red-400',
   }[tone], className)} {...p} />
 );
 export const Skeleton = ({ className }: { className?: string }) => <div className={cn('animate-pulse rounded-md bg-muted', className)} aria-hidden />;

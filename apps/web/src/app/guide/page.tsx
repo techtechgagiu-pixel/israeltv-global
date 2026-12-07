@@ -75,11 +75,11 @@ export default function GuidePage() {
         <div ref={scroller} className="overflow-x-auto">
           <div style={{ width: HOURS * 60 * PX_PER_MIN + 180 }} className="relative">
             <div className="sticky top-0 z-10 flex border-b border-white/5 bg-card" role="row">
-              <div className="sticky start-0 z-20 w-[180px] shrink-0 bg-card" />
-              <div className="relative h-10 flex-1">
+              <div className="sticky start-0 z-20 w-[180px] shrink-0 bg-card" role="columnheader" aria-label={t('guide.title')} />
+              <div className="relative h-10 flex-1" role="columnheader" aria-label="Time">
                 {Array.from({ length: HOURS * 2 }, (_, i) => { const d = new Date(from.getTime() + i * 30 * 60000); return (
                   <div key={i} className="absolute top-0 h-full border-s border-white/10 ps-2 pt-2 text-xs tabular-nums text-muted-foreground" style={{ insetInlineStart: i * 30 * PX_PER_MIN }}>
-                    {formatTime(d, timezone)}{showIsraelTime && timezone !== ISRAEL_TZ && <span className="ms-1 opacity-60">({formatTime(d, ISRAEL_TZ)})</span>}
+                    {formatTime(d, timezone)}{showIsraelTime && timezone !== ISRAEL_TZ && <span className="ms-1">({formatTime(d, ISRAEL_TZ)})</span>}
                   </div>); })}
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function GuidePage() {
                         className={cn('absolute inset-y-1 flex items-center gap-1 overflow-hidden rounded-md border px-2 text-xs focus-visible:z-10', live ? 'border-primary/60 bg-primary/20' : 'border-white/10 bg-secondary/60', q && p.title.toLowerCase().includes(q.toLowerCase()) && 'ring-2 ring-amber-400')}
                         style={{ insetInlineStart: xOf(p.startsAt), width: widthOf(p) - 2 }}>
                         <span className="min-w-0 flex-1"><span className="block truncate font-medium">{p.title}</span><span className="block truncate text-muted-foreground">{formatTime(p.startsAt, timezone)}–{formatTime(p.endsAt, timezone)}</span></span>
-                        {future && rem.enabled && <button type="button" onClick={() => rem.toggle(p.id)} aria-label={t('guide.remind')} aria-pressed={rem.has(p.id)} className="shrink-0 rounded p-1 hover:bg-white/10">{rem.has(p.id) ? <BellRing className="h-3 w-3 text-primary" /> : <Bell className="h-3 w-3" />}</button>}
+                        {future && rem.enabled && <button type="button" onClick={() => rem.toggle(p.id)} aria-label={t('guide.remind')} aria-pressed={rem.has(p.id)} className="shrink-0 rounded p-1 hover:bg-white/10">{rem.has(p.id) ? <BellRing className="h-3 w-3 text-primary-text" /> : <Bell className="h-3 w-3" />}</button>}
                       </div>
                     );
                   })}

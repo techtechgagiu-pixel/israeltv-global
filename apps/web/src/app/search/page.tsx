@@ -13,6 +13,7 @@ export default function SearchPage() {
   const { t } = useI18n();
   const tz = usePrefs((s) => s.timezone);
   const [q, setQ] = useState('');
+  useEffect(() => { const init = new URLSearchParams(window.location.search).get('q'); if (init) setQ(init); }, []);
   const [deb, setDeb] = useState('');
   useEffect(() => { const h = setTimeout(() => setDeb(q.trim()), 250); return () => clearTimeout(h); }, [q]);
   const { data, isFetching } = useQuery({ queryKey: ['search', deb], queryFn: () => api<Res>(`/v1/search?q=${encodeURIComponent(deb)}`), enabled: deb.length >= 1 });

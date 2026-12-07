@@ -28,7 +28,7 @@ export default function AccountPage() {
       <div className="flex items-center justify-between"><h1 className="text-2xl font-bold">{t('acc.title')}</h1><Button variant="outline" asChild><Link href="/account/billing">{t('acc.billing')} · {t(`plan.${s.plan}` as never)}</Link></Button></div>
       <Tabs.Root defaultValue="prefs">
         <Tabs.List className="mb-4 flex flex-wrap gap-1 border-b" aria-label={t('acc.title')}>
-          {tabs.map(([v, l]) => <Tabs.Trigger key={v} value={v} className="border-b-2 border-transparent px-4 py-2 text-sm data-[state=active]:border-primary data-[state=active]:text-primary">{l}</Tabs.Trigger>)}
+          {tabs.map(([v, l]) => <Tabs.Trigger key={v} value={v} className="border-b-2 border-transparent px-4 py-2 text-sm data-[state=active]:border-primary data-[state=active]:text-primary-text">{l}</Tabs.Trigger>)}
         </Tabs.List>
         <Tabs.Content value="prefs"><Prefs /></Tabs.Content>
         <Tabs.Content value="profiles"><Profiles /></Tabs.Content>
@@ -87,7 +87,7 @@ function Profiles() {
           <label className="flex items-center gap-2 pb-2 text-sm"><Switch checked={f.isKids} onCheckedChange={(v) => setF({ ...f, isKids: v, maxParentalRating: v ? 8 : 18 })} />{t('acc.kids')}</label>
           <Button onClick={() => add.mutate()} disabled={!f.name}>{t('acc.addProfile')}</Button>
         </div>
-        {err && <p role="alert" className="text-sm text-destructive">{err} {err.includes('plan') && <Link className="text-primary underline" href="/plans">{t('nav.plans')}</Link>}</p>}
+        {err && <p role="alert" className="text-sm text-destructive">{err} {err.includes('plan') && <Link className="text-primary-text underline" href="/plans">{t('nav.plans')}</Link>}</p>}
       </Card>
     </div>
   );

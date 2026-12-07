@@ -13,7 +13,7 @@ import { useSession } from '@/lib/queries';
 import { api } from '@/lib/api';
 import { usePrefs } from '@/stores/prefs';
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export function Header() {
   const { t, setLocale, locale } = useI18n();
@@ -46,7 +46,7 @@ export function Header() {
             <DM.Portal>
               <DM.Content align="end" className="z-50 min-w-40 rounded-lg border bg-popover p-1 shadow-xl">
                 {LOCALES.map((l) => (
-                  <DM.Item key={l} onSelect={() => { setLocale(l); router.refresh(); }} className={cn('cursor-pointer rounded px-3 py-2 text-sm outline-none data-[highlighted]:bg-secondary', l === locale && 'text-primary')} data-testid={`lang-${l}`}>{LOCALE_LABELS[l]}</DM.Item>
+                  <DM.Item key={l} onSelect={() => { setLocale(l); router.refresh(); }} className={cn('cursor-pointer rounded px-3 py-2 text-sm outline-none data-[highlighted]:bg-secondary', l === locale && 'text-primary-text')} data-testid={`lang-${l}`}>{LOCALE_LABELS[l]}</DM.Item>
                 ))}
               </DM.Content>
             </DM.Portal>
@@ -62,7 +62,7 @@ export function Header() {
                 <DM.Content align="end" className="z-50 min-w-56 rounded-lg border bg-popover p-1 shadow-xl">
                   {session.profiles.length > 1 && <>
                     <DM.Label className="px-3 py-1 text-xs text-muted-foreground"><Users className="me-1 inline h-3 w-3" />{t('acc.profiles')}</DM.Label>
-                    {session.profiles.map((p) => <DM.Item key={p.id} onSelect={() => { set({ profileId: p.id }); void qc.invalidateQueries(); }} className={cn('cursor-pointer rounded px-3 py-2 text-sm outline-none data-[highlighted]:bg-secondary', p.id === activeProfile?.id && 'text-primary')}>{p.name}{p.isKids ? ' 🧸' : ''}</DM.Item>)}
+                    {session.profiles.map((p) => <DM.Item key={p.id} onSelect={() => { set({ profileId: p.id }); void qc.invalidateQueries(); }} className={cn('cursor-pointer rounded px-3 py-2 text-sm outline-none data-[highlighted]:bg-secondary', p.id === activeProfile?.id && 'text-primary-text')}>{p.name}{p.isKids ? ' 🧸' : ''}</DM.Item>)}
                     <DM.Separator className="my-1 h-px bg-border" />
                   </>}
                   <DM.Item asChild><Link href="/account" className="flex items-center gap-2 rounded px-3 py-2 text-sm outline-none data-[highlighted]:bg-secondary"><User className="h-4 w-4" />{t('nav.account')}</Link></DM.Item>
@@ -108,11 +108,13 @@ export function Footer() {
 export function OfflineBanner() {
   const { t } = useI18n();
   const [off, setOff] = useState(false);
-  if (typeof window !== 'undefined' && !(window as unknown as { __offInit?: boolean }).__offInit) {
-    (window as unknown as { __offInit?: boolean }).__offInit = true;
-    window.addEventListener('offline', () => setOff(true));
-    window.addEventListener('online', () => setOff(false));
-  }
+  useEffect(() => {
+    const sync = () => setOff(!navigator.onLine);
+    sync();
+    window.addEventListener('offline', sync);
+    window.addEventListener('online', sync);
+    return () => { window.removeEventListener('offline', sync); window.removeEventListener('online', sync); };
+  }, []);
   if (!off) return null;
   return <div role="status" className="bg-amber-500 py-1 text-center text-sm font-medium text-black">{t('offline.banner')}</div>;
 }

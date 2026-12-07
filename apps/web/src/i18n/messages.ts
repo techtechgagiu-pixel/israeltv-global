@@ -51,6 +51,7 @@ export type MessageKey = keyof typeof en;
 type Dict = Partial<Record<MessageKey, string>>;
 
 const he: Dict = {
+  'app.name': 'IsraelTV Global', 'player.airplay': 'AirPlay',
   'app.tagline': 'טלוויזיה ישראלית, באופן חוקי, בכל מקום',
   'nav.home': 'ראשי', 'nav.guide': 'לוח שידורים', 'nav.multiview': 'צפייה מרובה', 'nav.tv': 'מצב טלוויזיה', 'nav.search': 'חיפוש', 'nav.account': 'החשבון שלי', 'nav.admin': 'ניהול', 'nav.plans': 'מסלולים', 'nav.support': 'תמיכה', 'nav.signin': 'התחברות', 'nav.signout': 'התנתקות', 'nav.skip': 'דלג לתוכן', 'nav.language': 'שפה', 'nav.sources': 'מקורות וזכויות',
   'home.liveNow': 'משדרים עכשיו', 'home.featured': 'ערוצים מומלצים', 'home.mostWatched': 'הנצפים ביותר', 'home.continue': 'המשך צפייה', 'home.favorites': 'מועדפים', 'home.recent': 'נצפו לאחרונה', 'home.recommended': 'מומלץ בשבילך',
@@ -82,6 +83,7 @@ const he: Dict = {
 };
 
 const ro: Dict = {
+  'app.name': 'IsraelTV Global', 'player.airplay': 'AirPlay',
   'app.tagline': 'Televiziunea israeliană, legal, oriunde te-ai afla',
   'nav.home': 'Acasă', 'nav.guide': 'Ghid TV', 'nav.multiview': 'MultiView', 'nav.tv': 'Mod TV', 'nav.search': 'Căutare', 'nav.account': 'Cont', 'nav.admin': 'Administrare', 'nav.plans': 'Abonamente', 'nav.support': 'Suport', 'nav.signin': 'Autentificare', 'nav.signout': 'Deconectare', 'nav.skip': 'Sari la conținut', 'nav.language': 'Limbă', 'nav.sources': 'Surse și drepturi',
   'home.liveNow': 'În direct acum', 'home.featured': 'Canale recomandate', 'home.mostWatched': 'Cele mai vizionate', 'home.continue': 'Continuă vizionarea', 'home.favorites': 'Favorite', 'home.recent': 'Vizionate recent', 'home.recommended': 'Recomandate pentru tine',
@@ -113,6 +115,7 @@ const ro: Dict = {
 };
 
 const ru: Dict = {
+  'app.name': 'IsraelTV Global', 'player.airplay': 'AirPlay',
   'app.tagline': 'Израильское телевидение — легально, где бы вы ни были',
   'nav.home': 'Главная', 'nav.guide': 'Телепрограмма', 'nav.multiview': 'Мультиэкран', 'nav.tv': 'Режим ТВ', 'nav.search': 'Поиск', 'nav.account': 'Аккаунт', 'nav.admin': 'Админ', 'nav.plans': 'Тарифы', 'nav.support': 'Поддержка', 'nav.signin': 'Войти', 'nav.signout': 'Выйти', 'nav.skip': 'Перейти к содержимому', 'nav.language': 'Язык', 'nav.sources': 'Источники и права',
   'home.liveNow': 'Сейчас в эфире', 'home.featured': 'Избранные каналы', 'home.mostWatched': 'Самые популярные', 'home.continue': 'Продолжить просмотр', 'home.favorites': 'Избранное', 'home.recent': 'Недавно просмотренные', 'home.recommended': 'Рекомендуем вам',
@@ -144,6 +147,7 @@ const ru: Dict = {
 };
 
 const fr: Dict = {
+  'app.name': 'IsraelTV Global', 'player.airplay': 'AirPlay',
   'app.tagline': 'La télévision israélienne, légalement, où que vous soyez',
   'nav.home': 'Accueil', 'nav.guide': 'Guide TV', 'nav.multiview': 'MultiView', 'nav.tv': 'Mode TV', 'nav.search': 'Recherche', 'nav.account': 'Compte', 'nav.admin': 'Admin', 'nav.plans': 'Offres', 'nav.support': 'Aide', 'nav.signin': 'Connexion', 'nav.signout': 'Déconnexion', 'nav.skip': 'Aller au contenu', 'nav.language': 'Langue', 'nav.sources': 'Sources et droits',
   'home.liveNow': 'En direct', 'home.featured': 'Chaînes à la une', 'home.mostWatched': 'Les plus regardées', 'home.continue': 'Reprendre', 'home.favorites': 'Favoris', 'home.recent': 'Vues récemment', 'home.recommended': 'Recommandé pour vous',
@@ -175,6 +179,7 @@ const fr: Dict = {
 };
 
 const ar: Dict = {
+  'app.name': 'IsraelTV Global', 'player.airplay': 'AirPlay',
   'app.tagline': 'التلفزيون الإسرائيلي، بشكل قانوني، أينما كنت',
   'nav.home': 'الرئيسية', 'nav.guide': 'دليل البرامج', 'nav.multiview': 'مشاهدة متعددة', 'nav.tv': 'وضع التلفاز', 'nav.search': 'بحث', 'nav.account': 'الحساب', 'nav.admin': 'الإدارة', 'nav.plans': 'الباقات', 'nav.support': 'الدعم', 'nav.signin': 'تسجيل الدخول', 'nav.signout': 'تسجيل الخروج', 'nav.skip': 'انتقل إلى المحتوى', 'nav.language': 'اللغة', 'nav.sources': 'المصادر والحقوق',
   'home.liveNow': 'مباشر الآن', 'home.featured': 'قنوات مميزة', 'home.mostWatched': 'الأكثر مشاهدة', 'home.continue': 'متابعة المشاهدة', 'home.favorites': 'المفضلة', 'home.recent': 'شوهدت مؤخرًا', 'home.recommended': 'مقترح لك',
