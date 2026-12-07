@@ -1,0 +1,25 @@
+{
+  "name": "IsraelTV Global",
+  "short_name": "IsraelTV",
+  "description": "Israeli television from authorized sources – live TV, guide, MultiView.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "lang": "he",
+  "dir": "auto",
+  "categories": ["entertainment", "news"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "TV Guide", "url": "/guide" },
+    { "name": "TV Mode", "url": "/tv" }
+  ]
+}

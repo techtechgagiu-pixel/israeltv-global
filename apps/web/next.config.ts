@@ -11,7 +11,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "media-src 'self' blob: https:",
+  "media-src 'self' blob: data: https:",
   "connect-src 'self' https: blob:" + (isDev ? ' ws:' : ''),
   "worker-src 'self' blob:",
   'frame-src https://www.youtube.com https://www.youtube-nocookie.com https://checkout.stripe.com',
