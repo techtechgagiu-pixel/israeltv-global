@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 222 40% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 40% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 214 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 30% 15%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 220 25% 14%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 214 70% 20%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 25% 18%;
+    --input: 220 25% 20%;
+    --ring: 214 100% 62%;
+    --live: 0 85% 58%;
+    --radius: 0.75rem;
+    --font-sans: 'Segoe UI', Roboto, 'Noto Sans Hebrew', 'Noto Sans Arabic', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { @apply border-border; }
+  html { color-scheme: dark; }
+  body { @apply bg-background text-foreground antialiased; font-family: var(--font-sans); }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+  /* TV mode: larger focus ring & type for 10-foot UI */
+  html[data-tv='true'] { font-size: 125%; }
+  html[data-tv='true'] :focus-visible { @apply ring-4; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer utilities {
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  /* direction-aware icons (arrows/chevrons) flip in RTL */
+  [dir='rtl'] .rtl-flip { transform: scaleX(-1); }
+  .bg-cinema { background: radial-gradient(1200px 600px at 20% -10%, hsl(214 90% 30% / .35), transparent 60%), radial-gradient(900px 500px at 110% 10%, hsl(230 80% 40% / .2), transparent 60%); }
+}
