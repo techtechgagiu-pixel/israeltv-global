@@ -4,7 +4,7 @@ import { CATEGORIES, HEALTH_STATUSES, LOCALES, PLAN_CODES, RIGHTS_STATUSES, ROLE
 const slug = z.string().min(2).max(64).regex(/^[a-z0-9-]+$/, 'lowercase letters, digits and dashes');
 const httpsUrl = z.string().url().max(2048).refine((u) => u.startsWith('https://'), 'must be https');
 
-export const localizedText = z.record(z.enum(LOCALES), z.string().max(2000)).default({});
+export const localizedText = z.partialRecord(z.enum(LOCALES), z.string().max(2000)).default({});
 
 export const channelInput = z.object({
   slug,

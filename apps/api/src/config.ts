@@ -16,7 +16,7 @@ const schema = z.object({
   SESSION_TTL_DAYS: z.coerce.number().int().default(30),
   COOKIE_SECURE: bool.optional(),
   /** Trust X-Forwarded-* / CF-IPCountry only behind a known proxy (Cloudflare). */
-  TRUST_PROXY: bool.default('false'),
+  TRUST_PROXY: bool.prefault('false'),
   /** Country assumed in dev when no CF-IPCountry header is present. */
   DEFAULT_COUNTRY: z.string().length(2).default('RO'),
   // Health monitor
@@ -31,7 +31,7 @@ const schema = z.object({
   // Stripe (test mode only unless STRIPE_LIVE_ENABLED explicitly approved)
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
-  STRIPE_LIVE_ENABLED: bool.default('false'),
+  STRIPE_LIVE_ENABLED: bool.prefault('false'),
   // OAuth / passkeys
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),

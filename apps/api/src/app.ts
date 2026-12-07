@@ -66,6 +66,19 @@ export async function buildApp() {
   const register = new client.Registry();
   client.collectDefaultMetrics({ register });
   const httpHist = new client.Histogram({ name: 'http_request_duration_seconds', help: 'HTTP latency', labelNames: ['method', 'route', 'status'], buckets: [0.005, 0.01, 0.025, 0.05, 0.1, 0.2, 0.5, 1, 2], registers: [register] });
+  // Product metrics, computed at scrape time.
+  new client.Gauge({
+    name: 'itv_sources_by_health', help: 'Monitored channel sources by health status', labelNames: ['status'], registers: [register],
+    async collect() {
+      const rows = (await db.execute(sql`select health_status as status, count(*)::int as n from channel_sources where monitor group by 1`)).rows as Array<{ status: string; n: number }>;
+      this.reset();
+      for (const r of rows) this.set({ status: r.status }, r.n);
+    },
+  });
+  new client.Gauge({
+    name: 'itv_open_alerts', help: 'Unacknowledged admin alerts', registers: [register],
+    async collect() { this.set(Number(((await db.execute(sql`select count(*)::int as n from admin_alerts where acknowledged_at is null`)).rows[0] as { n: number }).n)); },
+  });
   app.addHook('onResponse', async (req, reply) => {
     httpHist.observe({ method: req.method, route: req.routeOptions.url ?? 'unknown', status: reply.statusCode }, reply.elapsedTime / 1000);
   });

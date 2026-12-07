@@ -11,3 +11,4 @@ test-results
 .turbo
 apps/web/next-env.d.ts
 
+infra/prometheus/metrics_token

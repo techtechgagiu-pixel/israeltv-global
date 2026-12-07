@@ -5,3 +5,7 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - '@node-rs/argon2'
+# Security overrides for vulnerable transitive dependencies (see SECURITY.md → Dependency policy).
+overrides:
+  next>postcss: ^8.5.23
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0

@@ -64,3 +64,10 @@ test('security headers are present', async ({ request }) => {
   expect(r.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
   expect(r.headers()['x-content-type-options']).toBe('nosniff');
 });
+
+test('internal API endpoints are not reachable through the web proxy', async ({ request }) => {
+  for (const path of ['/api/metrics', '/api/docs', '/api/readyz', '/api/healthz']) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+  expect((await request.get('/api/v1/channels')).status()).toBe(200);
+});

@@ -1,0 +1,89 @@
+# Local / single-host stack. Secrets come from .env (never committed); see .env.example.
+# Observability (Prometheus + Grafana): docker compose --profile observability up
+name: israeltv
+
+x-api-env: &api-env
+  env_file: .env
+  environment:
+    NODE_ENV: production
+    DATABASE_URL: postgres://israeltv:${POSTGRES_PASSWORD:-israeltv}@postgres:5432/israeltv
+    REDIS_URL: redis://redis:6379
+    API_PUBLIC_URL: ${API_PUBLIC_URL:-http://localhost:3000/api}
+    APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: israeltv
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-israeltv}
+      POSTGRES_DB: israeltv
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U israeltv"], interval: 5s, timeout: 3s, retries: 20 }
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes: [redisdata:/data]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20 }
+    restart: unless-stopped
+
+  migrate:
+    build: { context: ., dockerfile: infra/docker/api.Dockerfile }
+    image: israeltv-api:local
+    <<: *api-env
+    command: ["sh", "-c", "node dist/db/migrate.js && node dist/db/seed.js"]
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: "no"
+
+  api:
+    image: israeltv-api:local
+    <<: *api-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    ports: ["127.0.0.1:4000:4000"]
+    restart: unless-stopped
+
+  worker:
+    image: israeltv-api:local
+    <<: *api-env
+    command: ["node", "dist/worker.js"]
+    healthcheck: { disable: true }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      args: { API_INTERNAL_URL: http://api:4000 }
+    image: israeltv-web:local
+    depends_on: { api: { condition: service_healthy } }
+    ports: ["3000:3000"]
+    restart: unless-stopped
+
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.5.0
+    volumes: [./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    ports: ["127.0.0.1:9090:9090"]
+
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:12.1.0
+    environment:
+      # Set GRAFANA_ADMIN_PASSWORD in .env; if empty Grafana falls back to admin/admin and forces a change on first login.
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3001:3000"]
+
+volumes:
+  pgdata:
+  redisdata:

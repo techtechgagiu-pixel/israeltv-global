@@ -31,7 +31,8 @@ const config: NextConfig = {
   transpilePackages: ['@israeltv/shared'],
   experimental: { optimizePackageImports: ['lucide-react', 'framer-motion'] },
   async rewrites() {
-    return [{ source: '/api/:path*', destination: `${API}/:path*` }];
+    // Only the versioned public API is proxied; /metrics, /docs, /readyz stay internal to the API service.
+    return [{ source: '/api/v1/:path*', destination: `${API}/v1/:path*` }];
   },
   async headers() {
     return [

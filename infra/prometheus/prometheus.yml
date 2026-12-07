@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 30s
+scrape_configs:
+  - job_name: israeltv-api
+    metrics_path: /metrics
+    # If METRICS_TOKEN is set in .env, write it to infra/prometheus/metrics_token (git-ignored) and uncomment:
+    # authorization: { type: Bearer, credentials_file: /etc/prometheus/metrics_token }
+    static_configs:
+      - targets: ['api:4000']
