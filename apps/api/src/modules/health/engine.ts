@@ -4,6 +4,7 @@ import { db, schema } from '../../db/client';
 import { config } from '../../config';
 import { safeFetch, SsrfError } from '../../lib/ssrf';
 import { logger } from '../../lib/logger';
+import { sendMail } from '../../lib/mailer';
 import { redis } from '../../lib/redis';
 import { classifyHttp, classifyManifest, withHysteresis, type Classification } from './classify';
 
@@ -92,6 +93,9 @@ async function raiseAlert(src: Source, message: string, kind = 'source_offline')
   const [ch] = await db.select().from(schema.channels).where(eq(schema.channels.id, src.channelId));
   await db.insert(schema.adminAlerts).values({ channelId: src.channelId, sourceId: src.id, kind, message });
   logger.warn({ channel: ch?.slug, source: src.id, kind }, message);
+  if (config.ADMIN_ALERT_EMAIL) {
+    await sendMail(config.ADMIN_ALERT_EMAIL, `[IsraelTV] ${ch?.name ?? 'Channel'}: ${kind.replace('_', ' ')}`, message).catch((err) => logger.error({ err }, 'alert email failed'));
+  }
   if (config.ALERT_WEBHOOK_URL && ch?.isFeatured) {
     // Admin-configured webhook (e.g. Slack/Teams). Fixed destination from env, never user-supplied.
     await fetch(config.ALERT_WEBHOOK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: `[IsraelTV] ${ch.name}: ${message}` }) }).catch(() => undefined);

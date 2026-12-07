@@ -186,6 +186,7 @@ export default async function adminRoutes(fastify: FastifyInstance) {
   app.post('/v1/admin/users/:id/lock', { preHandler: requirePermission('users:write'), schema: { tags, params: id, body: z.object({ locked: z.boolean() }) } }, async (req) => {
     const [target] = await db.select().from(schema.users).where(eq(schema.users.id, req.params.id));
     if (!target) throw notFound('user');
+    if (target.id === requireUser(req).id) throw forbidden('cannot lock your own account');
     if (target.role !== 'user' && !can(requireUser(req).role, 'roles:write')) throw forbidden('only super admins can lock staff');
     await db.update(schema.users).set({ lockedUntil: req.body.locked ? new Date('2999-01-01') : null, failedLogins: 0 }).where(eq(schema.users.id, target.id));
     if (req.body.locked) await db.update(schema.sessions).set({ revokedAt: new Date() }).where(and(eq(schema.sessions.userId, target.id), isNull(schema.sessions.revokedAt)));

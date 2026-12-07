@@ -23,9 +23,10 @@ export interface SeedChannel extends Omit<ChannelInput, 'names' | 'description' 
 }
 
 const NO_LOGO = 'No logo licence obtained – generated monogram shown. Request brand-usage permission from the broadcaster.';
-const yt = (channelId: string, label: string, notes: string): SeedSource => ({
+/** `enabled` is false when the channel ID has only one public reference: an editor must verify it in admin first. */
+const yt = (channelId: string, label: string, notes: string, enabled = true): SeedSource => ({
   label, type: 'youtube', url: `https://www.youtube.com/embed/live_stream?channel=${channelId}`, priority: 10,
-  rightsStatus: 'official_embed', drm: 'none', allowedRegions: [], blockedRegions: [], requiresAuth: false, isEnabled: true, monitor: false, notes,
+  rightsStatus: 'official_embed', drm: 'none', allowedRegions: [], blockedRegions: [], requiresAuth: false, isEnabled: enabled, monitor: false, notes,
 });
 const ytNote = 'Official YouTube channel of the broadcaster, embedded with the official YouTube player (YouTube ToS embed). Embedding can be disabled per video by the channel owner; the player then offers "Watch on YouTube". The embed only plays while the channel is live. Channel ID from public reference – re-verify in admin before launch.';
 
@@ -96,7 +97,7 @@ export const SEED_CHANNELS: SeedChannel[] = [
     description: { he: 'ערוץ החדשות i24NEWS בעברית (הושק ביוני 2024).', en: 'i24NEWS Hebrew service (launched June 2024).' },
     officialWebsite: 'https://www.i24news.tv/he', logoLicense: NO_LOGO, minPlan: 'free', allowMultiview: true, parentalRating: 0, isActive: true,
     researchNotes: 'YouTube Hebrew channel ID UCisowXt5wZkp2sR3rFh9lnQ (YouTube channel page). Single reference – verify.',
-    sources: [yt('UCisowXt5wZkp2sR3rFh9lnQ', 'Official YouTube live (i24NEWS עברית)', ytNote)],
+    sources: [yt('UCisowXt5wZkp2sR3rFh9lnQ', 'Official YouTube live (i24NEWS עברית)', ytNote, false)],
     license: { holder: 'i24NEWS', scope: 'Official YouTube embed only.', status: 'researching' },
   },
   {
@@ -105,7 +106,7 @@ export const SEED_CHANNELS: SeedChannel[] = [
     description: { en: 'Public channel broadcasting Knesset sessions and parliamentary programmes.', he: 'שידורי מליאת הכנסת וועדותיה.' },
     officialWebsite: 'https://main.knesset.gov.il/', logoLicense: NO_LOGO, minPlan: 'free', allowMultiview: true, parentalRating: 0, isActive: true,
     researchNotes: 'Cable 99 / yes 99, also online. YouTube ID UCpjNXONNE-JUz7QACB1Cgcw per Wikidata Q279320 (single reference). Official knesset.gov.il live player not verified.',
-    sources: [yt('UCpjNXONNE-JUz7QACB1Cgcw', 'Official YouTube (Knesset Channel)', ytNote)],
+    sources: [yt('UCpjNXONNE-JUz7QACB1Cgcw', 'Official YouTube (Knesset Channel)', ytNote, false)],
     license: { holder: 'Knesset / channel operator', scope: 'Official YouTube embed only.', status: 'researching' },
   },
 
