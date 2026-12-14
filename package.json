@@ -17,7 +17,7 @@
     "db:seed": "pnpm --filter @israeltv/api db:seed"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "^15.5.29",
+    "@next/eslint-plugin-next": "^16.5.1",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^17.15.0",
